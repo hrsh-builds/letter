@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>My Heart’s Question ❤️</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Georgia", serif;
+}
+
+.container {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #fde4ec;
+  transition: background-color 2s ease;
+}
+
+.open-bg {
+  background-color: #f48fb1;
+}
+
+.card {
+  position: relative;
+  width: 380px;
+  height: 280px;
+  cursor: pointer;
+}
+
+#messageState {
+  display: none;
+}
+
+/* MESSAGE */
+.message {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: white;
+  border-radius: 18px;
+  padding: 22px;
+  text-align: center;
+  transform-origin: bottom;
+  transform: scaleY(0);
+  overflow-y: auto;
+}
+
+.message p {
+  font-size: 16px;
+  line-height: 1.7;
+  color: #880e4f;
+  white-space: pre-line;
+}
+
+/* HEART */
+.heart {
+  position: absolute;
+  width: 70px;
+  height: 70px;
+  background: #e91e63;
+  top: 105px;
+  left: 155px;
+  transform: rotate(45deg);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.heart.hide {
+  opacity: 0;
+  transform: rotate(45deg) scale(0);
+  pointer-events: none;
+}
+
+.heart::before,
+.heart::after {
+  content: "";
+  width: 70px;
+  height: 70px;
+  background: #e91e63;
+  border-radius: 50%;
+  position: absolute;
+}
+
+.heart::before {
+  top: -35px;
+  left: 0;
+}
+
+.heart::after {
+  left: -35px;
+  top: 0;
+}
+
+/* ANIMATIONS */
+.openNor { animation: openMessage 1.2s forwards; }
+.closeNor { animation: closeMessage 1.2s forwards; }
+.beating { animation: beat 1s infinite; }
+
+@keyframes openMessage {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+
+@keyframes closeMessage {
+  from { transform: scaleY(1); }
+  to { transform: scaleY(0); }
+}
+
+@keyframes beat {
+  0%, 100% { transform: rotate(45deg) scale(1); }
+  50% { transform: rotate(45deg) scale(1.15); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <label class="card" for="messageState">
+    <input type="checkbox" id="messageState" />
+
+    <div class="message">
+      <p id="typingText"></p>
+    </div>
+
+    <div class="heart beating"></div>
+  </label>
+</div>
+
+<script>
+const checkbox = document.getElementById("messageState");
+const heart = document.querySelector(".heart");
+const container = document.querySelector(".container");
+const messageBox = document.querySelector(".message");
+const textElement = document.getElementById("typingText");
+
+const messageText = `
+Somewhere between the quiet moments and the loud laughter,
+between ordinary days and unforgettable nights,
+you slowly became the thought my heart returns to again and again.
+
+I never planned it this way,
+yet somehow you found a place in my soul,
+as if you were always meant to be there.
+
+Your smile feels like sunrise after a long night,
+gentle, warm, and full of promise.
+Your presence turns moments into poetry,
+and silence into comfort.
+
+I admire the way you are —
+the way you laugh effortlessly,
+the way you speak with kindness,
+the way you exist so beautifully.
+
+I don’t know where this path may lead us,
+but I know my heart wants to walk it with you.
+Not in a rush, not with expectations,
+but with honesty, patience, and care.
+
+So here I stand, with nothing hidden,
+offering you my heart exactly as it is —
+hopeful, sincere, and full of you.
+
+Would you let me hold your hand
+and write the next chapter together? ❤️
+`;
+
+let index = 0;
+let typingInterval;
+
+function startTyping() {
+  textElement.textContent = "";
+  index = 0;
+
+  typingInterval = setInterval(() => {
+    if (index < messageText.length) {
+      textElement.textContent += messageText.charAt(index);
+      index++;
+    } else {
+      clearInterval(typingInterval);
+    }
+  }, 35);
+}
+
+checkbox.addEventListener("change", () => {
+  if (checkbox.checked) {
+    container.classList.add("open-bg");
+    heart.classList.add("hide");      // 💖 heart disappears
+    messageBox.classList.add("openNor");
+    startTyping();
+  } else {
+    container.classList.remove("open-bg");
+    heart.classList.remove("hide");   // heart returns
+    messageBox.classList.add("closeNor");
+    clearInterval(typingInterval);
+  }
+});
+</script>
+
+</body>
+</html>
